@@ -24,10 +24,10 @@ export default function Footer() {
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 flex flex-col items-center gap-3">
         <p className="text-ink">
           All Rights Reserved By{' '}
-          <span className="text-accent font-display">Abdullah Fakhri</span>
+          <span className="text-accent font-sans">Abdullah Fakhri</span>
         </p>
 
-        <p className="text-gray-500 font-display text-sm">
+        <p className="text-gray-500 font-sans text-sm">
           &copy; {new Date().getFullYear()}
         </p>
 

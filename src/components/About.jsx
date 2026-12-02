@@ -37,9 +37,9 @@ export default function About() {
               className="relative w-[min(70vw,280px)] lg:w-[clamp(280px,32vw,420px)] h-[min(56svh,340px)] lg:h-[520px]"
             >
               <img
-                src="/assets/opt/photo-profile.webp"
-                width={639}
-                height={852}
+                src="/assets/opt/photo-profile-v2.webp"
+                width={900}
+                height={1200}
                 loading="lazy"
                 decoding="async"
                 alt="Abdullah Hasan Mufid Fakhri"
@@ -62,11 +62,11 @@ export default function About() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="flex flex-col"
           >
-            <span className="text-accent text-sm font-display font-semibold tracking-widest uppercase mb-3">
+            <span className="text-accent text-sm font-sans font-semibold tracking-widest uppercase mb-3">
               About Me
             </span>
 
-            <h2 className="font-black leading-[1.05] mb-6" style={{ fontSize: 'clamp(2rem, 9vw, 4.2rem)' }}>
+            <h2 className="font-semibold leading-[1.05] mb-6" style={{ fontSize: 'clamp(2rem, 9vw, 4.2rem)' }}>
               <span className="gradient-text block">Crafting</span>
               <span className="text-ink block">Experiences</span>
             </h2>

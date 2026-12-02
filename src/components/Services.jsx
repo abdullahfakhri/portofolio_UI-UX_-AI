@@ -29,7 +29,7 @@ function ServiceCard({ service, index, inView }) {
       {/* Top row: number + arrow */}
       <div className="relative z-10 flex items-start justify-between mb-6">
         <span
-          className="font-display font-black leading-none"
+          className="font-display font-semibold leading-none"
           style={{ fontSize: 'clamp(2.25rem, 9vw, 2.75rem)', color: service.color }}
         >
           {num}
@@ -40,7 +40,7 @@ function ServiceCard({ service, index, inView }) {
       </div>
 
       {/* Title */}
-      <h3 className="relative z-10 font-display font-bold text-xl sm:text-2xl mb-3 text-ink group-hover:text-accent transition-colors">
+      <h3 className="relative z-10 font-display font-semibold text-xl sm:text-2xl mb-3 text-ink group-hover:text-accent transition-colors">
         {service.title}
       </h3>
 
@@ -82,7 +82,7 @@ export default function Services() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-16"
         >
-          <span className="text-accent text-sm font-display font-semibold tracking-widest uppercase">
+          <span className="text-accent text-sm font-sans font-semibold tracking-widest uppercase">
             Core Services
           </span>
           <h2 className="section-title mt-2">

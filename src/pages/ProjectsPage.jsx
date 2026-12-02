@@ -30,13 +30,13 @@ function ProjectRow({ project, index }) {
         </div>
         <div className="flex flex-col">
           <div className="flex items-center gap-4 mb-4">
-            <span className="font-display font-black leading-none gradient-text" style={{ fontSize: 'clamp(2.25rem, 9vw, 3rem)' }}>
+            <span className="font-display font-semibold leading-none gradient-text" style={{ fontSize: 'clamp(2.25rem, 9vw, 3rem)' }}>
               {num}
             </span>
             <span className="h-px flex-1 bg-ink/10" />
-            <span className="font-display text-gray-600 text-xs sm:text-sm tracking-wide uppercase">{project.category}</span>
+            <span className="font-sans text-gray-600 text-xs sm:text-sm tracking-wide uppercase">{project.category}</span>
           </div>
-          <h3 className="font-display font-bold text-ink leading-tight mb-4" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.5rem)' }}>
+          <h3 className="font-display font-semibold text-ink leading-tight mb-4" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.5rem)' }}>
             {project.title}
           </h3>
           <p className="text-gray-600 leading-relaxed mb-8 max-w-xl">{project.description}</p>
@@ -76,7 +76,7 @@ function ProjectRow({ project, index }) {
             }}
           />
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-8xl font-black opacity-20 select-none" style={{ color: project.color }}>
+            <span className="text-8xl font-display font-semibold opacity-20 select-none" style={{ color: project.color }}>
               {num}
             </span>
           </div>
@@ -88,16 +88,16 @@ function ProjectRow({ project, index }) {
   const Content = (
     <div className="flex flex-col">
       <div className="flex items-center gap-4 mb-4">
-        <span className="font-display font-black leading-none gradient-text" style={{ fontSize: 'clamp(2.25rem, 9vw, 3rem)' }}>
+        <span className="font-display font-semibold leading-none gradient-text" style={{ fontSize: 'clamp(2.25rem, 9vw, 3rem)' }}>
           {num}
         </span>
         <span className="h-px flex-1 bg-ink/10" />
-        <span className="font-display text-gray-600 text-xs sm:text-sm tracking-wide uppercase">
+        <span className="font-sans text-gray-600 text-xs sm:text-sm tracking-wide uppercase">
           {project.category} · {project.year}
         </span>
       </div>
 
-      <h3 className="font-display font-bold text-ink leading-tight mb-4" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.5rem)' }}>
+      <h3 className="font-display font-semibold text-ink leading-tight mb-4" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.5rem)' }}>
         {project.title}
       </h3>
 
@@ -159,7 +159,7 @@ export default function ProjectsPage() {
         >
           <RouterLink
             to="/"
-            className="inline-flex items-center gap-2 text-gray-600 hover:text-accent transition-colors text-sm font-display"
+            className="inline-flex items-center gap-2 text-gray-600 hover:text-accent transition-colors text-sm font-sans"
           >
             <FiArrowLeft />
             Back to home
@@ -178,7 +178,7 @@ export default function ProjectsPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-black leading-[1.05]"
+            className="font-semibold leading-[1.05]"
             style={{ fontSize: 'clamp(2rem, 8vw, 4.5rem)' }}
           >
             Work that moves

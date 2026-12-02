@@ -39,11 +39,11 @@ function ExperienceItem({ item, index }) {
         <div className="blob" style={{ right: '-7rem', top: '-6rem', width: '220px', height: '220px' }} />
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-          <h3 className="font-display font-bold text-lg md:text-xl text-ink group-hover:text-accent transition-colors">
+          <h3 className="font-display font-semibold text-lg md:text-xl text-ink group-hover:text-accent transition-colors">
             {item.role}
           </h3>
           <span
-            className={`shrink-0 inline-flex items-center rounded-full px-3 py-1 text-xs font-display ${
+            className={`shrink-0 inline-flex items-center rounded-full px-3 py-1 text-xs font-sans ${
               item.current
                 ? 'bg-accent/15 text-accent border border-accent/40'
                 : 'bg-ink/[0.04] text-gray-600 border border-ink/10'
@@ -53,7 +53,7 @@ function ExperienceItem({ item, index }) {
           </span>
         </div>
 
-        <p className="relative z-10 text-gray-700 font-display text-sm mb-4">
+        <p className="relative z-10 text-gray-700 font-sans text-sm mb-4">
           {item.company}
           <span className="text-gray-500"> · {item.location}</span>
         </p>
@@ -88,7 +88,7 @@ function EducationPanel() {
     <div className="grid lg:grid-cols-2 gap-12 lg:gap-10 max-w-5xl mx-auto">
       {/* Education timeline */}
       <div>
-        <h3 className="text-lg sm:text-xl font-bold mb-6 sm:mb-8 flex items-center gap-3">
+        <h3 className="text-lg sm:text-xl font-semibold mb-6 sm:mb-8 flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
             <FiBook size={18} />
           </div>
@@ -108,7 +108,7 @@ function EducationPanel() {
               <div className="glass-card p-5 sm:p-6 hover:border-accent/30 transition-colors">
                 <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                   <div>
-                    <h4 className="font-bold text-lg">{edu.degree}</h4>
+                    <h4 className="font-semibold text-lg">{edu.degree}</h4>
                     <p className="text-accent font-medium">{edu.major}</p>
                   </div>
                   <span className="flex items-center gap-1.5 text-xs text-gray-500 bg-ink/[0.04] px-3 py-1.5 rounded-full whitespace-nowrap">
@@ -131,7 +131,7 @@ function EducationPanel() {
 
       {/* Certifications */}
       <div>
-        <h3 className="text-lg sm:text-xl font-bold mb-6 sm:mb-8 flex items-center gap-3">
+        <h3 className="text-lg sm:text-xl font-semibold mb-6 sm:mb-8 flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-accent-purple/10 border border-accent-purple/20 flex items-center justify-center text-accent-purple">
             <FiAward size={18} />
           </div>
@@ -187,7 +187,7 @@ export default function Resume() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-10"
         >
-          <span className="text-accent text-sm font-display font-semibold tracking-widest uppercase">
+          <span className="text-accent text-sm font-sans font-semibold tracking-widest uppercase">
             Career Path
           </span>
           <h2 className="section-title mt-2">
@@ -210,7 +210,7 @@ export default function Resume() {
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                className={`relative inline-flex items-center gap-2 rounded-full px-5 sm:px-7 py-2.5 text-sm font-display font-semibold transition-colors ${
+                className={`relative inline-flex items-center gap-2 rounded-full px-5 sm:px-7 py-2.5 text-sm font-sans font-semibold transition-colors ${
                   tab === t.id ? 'text-white' : 'text-gray-500 hover:text-ink'
                 }`}
               >

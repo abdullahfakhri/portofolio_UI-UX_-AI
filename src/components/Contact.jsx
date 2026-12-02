@@ -53,9 +53,9 @@ export default function Contact() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-12 sm:mb-20"
         >
-          <span className="text-accent text-sm font-display font-semibold tracking-widest uppercase">Get In Touch</span>
+          <span className="text-accent text-sm font-sans font-semibold tracking-widest uppercase">Get In Touch</span>
           <h2 className="section-title mt-2 mb-4">Contact <span>Me</span></h2>
-          <p className="text-gray-700 font-display text-base sm:text-lg mb-8 px-2">Tell me about your next project.</p>
+          <p className="text-gray-700 font-sans text-base sm:text-lg mb-8 px-2">Tell me about your next project.</p>
 
           <motion.button
             onClick={copyEmail}
@@ -79,7 +79,7 @@ export default function Contact() {
           <div className="text-center md:text-left space-y-6">
             {contactInfo.map((item) => (
               <div key={item.label}>
-                <h3 className="text-accent text-base mb-1">{item.label}</h3>
+                <h3 className="font-sans text-accent text-base mb-1">{item.label}</h3>
                 <p className="text-ink font-sans break-words">{item.value}</p>
               </div>
             ))}
@@ -87,7 +87,7 @@ export default function Contact() {
 
           {/* Social media */}
           <div className="text-center md:text-left">
-            <h3 className="text-accent text-base mb-4">Social Media</h3>
+            <h3 className="font-sans text-accent text-base mb-4">Social Media</h3>
             <div className="flex flex-col items-center md:items-start gap-2">
               {socialLinks.map((s) => {
                 const className =
@@ -118,7 +118,7 @@ export default function Contact() {
 
           {/* Write me */}
           <div className="text-center md:text-left">
-            <h3 className="text-accent text-base mb-4">Write Me &amp; We'll Talk</h3>
+            <h3 className="font-sans text-accent text-base mb-4">Write Me &amp; We'll Talk</h3>
             <div className="flex flex-col items-center md:items-start gap-2">
               {writeLinks.map((s) => (
                 <motion.a
