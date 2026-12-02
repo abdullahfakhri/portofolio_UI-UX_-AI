@@ -23,8 +23,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Montserrat', 'sans-serif'],
-        display: ['Unbounded', 'sans-serif'],
+        // Mona Sans: GitHub's typeface, used for every text style on github.com
+        sans: ['"Mona Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
+        display: ['"Mona Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',

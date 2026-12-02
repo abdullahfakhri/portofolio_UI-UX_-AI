@@ -26,7 +26,7 @@ export default function ComingSoon() {
         >
           <RouterLink
             to="/"
-            className="inline-flex items-center gap-2 text-gray-600 hover:text-accent transition-colors text-sm font-display"
+            className="inline-flex items-center gap-2 text-gray-600 hover:text-accent transition-colors text-sm font-sans"
           >
             <FiArrowLeft />
             Back to home
@@ -47,7 +47,7 @@ export default function ComingSoon() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="font-black leading-[1.05] mt-4"
+            className="font-semibold leading-[1.05] mt-4"
             style={{ fontSize: 'clamp(2rem, 9vw, 4rem)' }}
           >
             <span className="gradient-text">Coming Soon</span>

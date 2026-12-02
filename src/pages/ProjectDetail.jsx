@@ -40,7 +40,7 @@ function ProjectVisual({ project, num, className = '', miniNumber = false }) {
           />
           <div className="absolute inset-0 flex items-center justify-center">
             <span
-              className="font-black opacity-20 select-none"
+              className="font-display font-semibold opacity-20 select-none"
               style={{ color: project.color, fontSize: miniNumber ? '4rem' : '9rem' }}
             >
               {num}
@@ -56,7 +56,7 @@ function MetaItem({ label, value }) {
   if (!value) return null;
   return (
     <div>
-      <p className="font-display text-xs uppercase tracking-wide text-gray-500 mb-1">{label}</p>
+      <p className="font-sans text-xs uppercase tracking-wide text-gray-500 mb-1">{label}</p>
       <p className="text-ink text-sm">{value}</p>
     </div>
   );
@@ -103,7 +103,7 @@ export default function ProjectDetail() {
         >
           <RouterLink
             to="/projects"
-            className="inline-flex items-center gap-2 text-gray-600 hover:text-accent transition-colors text-sm font-display"
+            className="inline-flex items-center gap-2 text-gray-600 hover:text-accent transition-colors text-sm font-sans"
           >
             <FiArrowLeft />
             Back to projects
@@ -118,10 +118,10 @@ export default function ProjectDetail() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-3 mb-5"
           >
-            <span className="font-display font-black leading-none gradient-text" style={{ fontSize: 'clamp(1.9rem, 8vw, 2.25rem)' }}>
+            <span className="font-display font-semibold leading-none gradient-text" style={{ fontSize: 'clamp(1.9rem, 8vw, 2.25rem)' }}>
               {num}
             </span>
-            <span className="font-display text-gray-600 text-xs sm:text-sm tracking-wide uppercase">
+            <span className="font-sans text-gray-600 text-xs sm:text-sm tracking-wide uppercase">
               {project.category} · {project.year}
             </span>
           </motion.div>
@@ -130,7 +130,7 @@ export default function ProjectDetail() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-black leading-[1.05]"
+            className="font-semibold leading-[1.05]"
             style={{ fontSize: 'clamp(1.9rem, 7.5vw, 4rem)' }}
           >
             {project.tagline || 'Designing with purpose:'}
@@ -172,7 +172,7 @@ export default function ProjectDetail() {
           <MetaItem label="Year" value={project.year} />
           {project.tools && project.tools.length > 0 && (
             <div className="col-span-2 lg:col-span-4">
-              <p className="font-display text-xs uppercase tracking-wide text-gray-500 mb-2">Tools</p>
+              <p className="font-sans text-xs uppercase tracking-wide text-gray-500 mb-2">Tools</p>
               <div className="flex flex-wrap gap-2">
                 {project.tools.map((tool) => {
                   const entry = toolIcons[tool];
@@ -188,7 +188,7 @@ export default function ProjectDetail() {
             </div>
           )}
           <div className="col-span-2 lg:col-span-4">
-            <p className="font-display text-xs uppercase tracking-wide text-gray-500 mb-2">Techstack</p>
+            <p className="font-sans text-xs uppercase tracking-wide text-gray-500 mb-2">Techstack</p>
             <div className="flex flex-wrap gap-2">
               {tags.map((tag) => (
                 <span key={tag} className="skill-pill">
@@ -212,10 +212,10 @@ export default function ProjectDetail() {
             >
               <div className="max-w-3xl">
                 <div className="flex items-baseline gap-4 mb-4">
-                  <span className="font-display text-accent text-sm">
+                  <span className="font-sans text-accent text-sm">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="font-display font-bold text-ink" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}>
+                  <h2 className="font-display font-semibold text-ink" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}>
                     {s.title}
                   </h2>
                 </div>
@@ -266,13 +266,13 @@ export default function ProjectDetail() {
           transition={{ duration: 0.6 }}
           className="mt-16 sm:mt-24 pt-10 border-t border-ink/10"
         >
-          <p className="font-display text-xs uppercase tracking-wide text-gray-500 mb-4">Next project</p>
+          <p className="font-sans text-xs uppercase tracking-wide text-gray-500 mb-4">Next project</p>
           <RouterLink
             to={`/projects/${nextProject.slug || nextProject.id}`}
             className="group flex items-center justify-between gap-4 sm:gap-6"
           >
             <div>
-              <h3 className="font-display font-bold text-ink text-xl sm:text-2xl group-hover:text-accent transition-colors">
+              <h3 className="font-display font-semibold text-ink text-xl sm:text-2xl group-hover:text-accent transition-colors">
                 {nextProject.title}
               </h3>
               <p className="text-gray-600 text-sm mt-1">

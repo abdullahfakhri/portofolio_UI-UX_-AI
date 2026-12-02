@@ -14,12 +14,12 @@ function ProjectCard({ project, index }) {
     return (
       <div className="surface-card p-5 sm:p-7 group h-full flex flex-col">
         <div className="relative z-10 flex items-center justify-between mb-6">
-          <span className="font-display font-black leading-none text-ink" style={{ fontSize: 'clamp(2rem, 8vw, 2.5rem)' }}>
+          <span className="font-display font-semibold leading-none text-ink" style={{ fontSize: 'clamp(2rem, 8vw, 2.5rem)' }}>
             {num}
           </span>
-          <span className="font-display text-gray-700 text-sm sm:text-base">{project.category}</span>
+          <span className="font-sans text-gray-700 text-sm sm:text-base">{project.category}</span>
         </div>
-        <h3 className="relative z-10 font-display font-bold text-xl mb-4 text-ink">{project.title}</h3>
+        <h3 className="relative z-10 font-display font-semibold text-xl mb-4 text-ink">{project.title}</h3>
         <div className="relative z-10 mb-6">
           <p className="text-gray-600 text-sm leading-relaxed">{project.techstack}</p>
         </div>
@@ -40,24 +40,24 @@ function ProjectCard({ project, index }) {
       {/* Top row: number + category label */}
       <div className="relative z-10 flex items-center justify-between mb-6">
         <span
-          className="font-display font-black leading-none text-ink"
+          className="font-display font-semibold leading-none text-ink"
           style={{ fontSize: 'clamp(2rem, 8vw, 2.5rem)' }}
         >
           {num}
         </span>
-        <span className="font-display text-gray-700 text-sm sm:text-base">
+        <span className="font-sans text-gray-700 text-sm sm:text-base">
           {project.discipline}
         </span>
       </div>
 
       {/* Title */}
-      <h3 className="relative z-10 font-display font-bold text-xl mb-4 text-ink group-hover:text-accent transition-colors">
+      <h3 className="relative z-10 font-display font-semibold text-xl mb-4 text-ink group-hover:text-accent transition-colors">
         {project.title}
       </h3>
 
       {/* Techstack */}
       <div className="relative z-10 mb-6">
-        <p className="text-gray-600 font-display text-xs mb-1.5">Techstack used</p>
+        <p className="text-gray-600 font-sans text-xs mb-1.5">Techstack used</p>
         <p className="text-gray-600 text-sm leading-relaxed">{project.techstack}</p>
       </div>
 
@@ -92,7 +92,7 @@ function ProjectCard({ project, index }) {
               }}
             />
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-7xl font-black opacity-20 select-none" style={{ color: project.color }}>
+              <span className="text-7xl font-display font-semibold opacity-20 select-none" style={{ color: project.color }}>
                 {num}
               </span>
             </div>
@@ -211,7 +211,7 @@ export default function Projects() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="font-black leading-tight" style={{ fontSize: 'clamp(1.75rem, 7vw, 3.5rem)' }}>
+            <h2 className="font-semibold leading-tight" style={{ fontSize: 'clamp(1.75rem, 7vw, 3.5rem)' }}>
               I make Incredible
               <br />
               <span className="gradient-text">Projects</span>
@@ -235,7 +235,7 @@ export default function Projects() {
                   type="button"
                   onClick={() => selectCategory(cat)}
                   aria-pressed={active}
-                  className={`rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-display font-semibold border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                  className={`rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-sans font-semibold border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                     active
                       ? 'bg-accent border-accent text-white shadow-lg shadow-accent/30'
                       : 'bg-white border-ink/15 text-ink hover:border-accent/50 hover:text-accent'

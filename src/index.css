@@ -28,9 +28,12 @@
     }
   }
 
-  /* Reference uses the Unbounded display face for every heading */
-  h1, h2, h3, h4 {
+  /* Headings use the display style (Mona Sans semibold) */
+  h1, h2, h3 {
     @apply font-display text-ink font-semibold;
+  }
+  h4 {
+    @apply font-sans text-ink font-semibold;
   }
 
   ::-webkit-scrollbar {
@@ -79,7 +82,7 @@
 
   /* Pill button: solid black fill, turns purple on hover */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-display font-semibold text-white bg-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-sans font-semibold text-white bg-ink;
     border: 3px solid theme('colors.ink');
     transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.4s ease, transform 0.3s ease;
   }
@@ -91,7 +94,7 @@
 
   /* Ghost pill (secondary) */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-display font-semibold text-ink bg-white border border-ink/15 backdrop-blur-sm transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-sans font-semibold text-ink bg-white border border-ink/15 backdrop-blur-sm transition-all duration-300;
   }
   .btn-ghost:hover {
     @apply bg-surface border-accent/50;
@@ -99,7 +102,7 @@
 
   /* Legacy aliases kept so existing markup still styles correctly */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 sm:px-8 py-3 text-sm sm:text-base font-display font-semibold text-white bg-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 sm:px-8 py-3 text-sm sm:text-base font-sans font-semibold text-white bg-ink;
     border: 3px solid theme('colors.ink');
     transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.4s ease, transform 0.3s ease;
   }
@@ -109,16 +112,21 @@
     box-shadow: 0 8px 28px rgba(111, 79, 222, 0.30);
   }
   .btn-outline {
-    @apply px-8 py-3 rounded-full font-display font-semibold text-ink border border-accent/50 hover:border-accent hover:bg-accent/10 transition-all duration-300;
+    @apply px-8 py-3 rounded-full font-sans font-semibold text-ink border border-accent/50 hover:border-accent hover:bg-accent/10 transition-all duration-300;
   }
 
   /* Skill / tech pill tag (reference services__skill) */
   .skill-pill {
-    @apply inline-flex items-center rounded-full border border-ink/15 bg-white px-3 py-1 text-xs font-display text-ink;
+    @apply inline-flex items-center rounded-full border border-ink/15 bg-white px-3 py-1 text-xs font-sans text-ink;
   }
 }
 
 @layer utilities {
+  /* Display text: slight negative tracking for large headings */
+  .font-display {
+    letter-spacing: -0.01em;
+  }
+
   .bg-gradient-radial {
     background: radial-gradient(ellipse at center, var(--tw-gradient-stops));
   }

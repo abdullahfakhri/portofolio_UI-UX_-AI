@@ -49,21 +49,18 @@ export default function Hero() {
           bottom-left, photo centre, role top-right) while mobile just flows. */}
       <div className="relative z-10 flex flex-col max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 min-h-[100svh] lg:min-h-[115vh] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-[auto_1fr]">
         {/* ── NAME (mobile: 1st · desktop: top-left) ── */}
-        <div className="order-1 flex flex-col pt-28 lg:col-start-1 lg:row-start-1" style={{ minWidth: 0 }}>
-          {/* Top: circle + hello + name */}
+        {/* Top padding keeps the space the old purple circle used, so the name
+            stays aligned with the role text in the right column. */}
+        <div className="order-1 flex flex-col pt-[10.5rem] sm:pt-[11.25rem] lg:col-start-1 lg:row-start-1" style={{ minWidth: 0 }}>
+          {/* Top: hello + name */}
           <div>
-            <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-accent to-accent-dark mb-4 sm:mb-5 shadow-lg shadow-accent/40"
-            />
-
             <motion.p
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-accent text-base sm:text-lg font-display font-medium mb-2 sm:mb-3"
+              className="text-accent font-sans font-medium mb-2 sm:mb-3"
+              // About half the name size (name: clamp(1.9rem, 7.5vw, 64px))
+              style={{ fontSize: 'clamp(1.25rem, 3.5vw, 2rem)' }}
             >
               Hello, I'm
             </motion.p>
@@ -72,7 +69,7 @@ export default function Hero() {
               initial={{ opacity: 0, x: -32 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 }}
-              className="font-black text-ink leading-[1.05] break-words"
+              className="font-semibold text-ink leading-[1.05] break-words"
               style={{ fontSize: 'clamp(1.9rem, 7.5vw, 64px)' }}
             >
               Abdullah<br />
@@ -127,9 +124,9 @@ export default function Hero() {
           className="order-3 flex items-start justify-center mx-auto mt-8 lg:mt-0 lg:pt-28 w-[min(62vw,260px)] lg:w-[clamp(200px,20vw,300px)] lg:col-start-2 lg:row-start-1 lg:row-span-2"
         >
           <img
-            src="/assets/opt/photo-profile.webp"
-            width={639}
-            height={852}
+            src="/assets/opt/photo-profile-v2.webp"
+            width={900}
+            height={1200}
             fetchpriority="high"
             alt="Abdullah Hasan Mufid Fakhri"
             className="w-full select-none h-[42svh] sm:h-[50svh] lg:h-[85vh]"
@@ -149,7 +146,7 @@ export default function Hero() {
             style={{ display: 'none' }}
             className="w-full h-[42svh] sm:h-[50svh] lg:h-[85vh] flex flex-col items-center justify-center gap-4 text-gray-500"
           >
-            <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-blue-600/30 to-indigo-600/20 border-2 border-blue-500/20 flex items-center justify-center text-6xl font-black gradient-text">
+            <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-blue-600/30 to-indigo-600/20 border-2 border-blue-500/20 flex items-center justify-center text-6xl font-display font-semibold gradient-text">
               AF
             </div>
             <p className="text-sm text-center">
@@ -165,7 +162,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-accent text-xl sm:text-2xl font-display font-medium mb-2 sm:mb-3 lg:mt-[4.25rem]"
+            className="text-accent text-xl sm:text-2xl font-display font-semibold mb-2 sm:mb-3 lg:mt-[4.25rem]"
           >
             Creative
           </motion.p>
@@ -174,7 +171,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 32 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 }}
-            className="font-display font-black leading-tight w-full"
+            className="font-display font-semibold leading-tight w-full"
             // Words wrap only at spaces. 11cqw keeps the widest word
             // ("Performance" ≈ 8.6em + cursor) inside the column.
             style={{ fontSize: 'min(clamp(1.75rem, 7vw, 4.2rem), 11cqw)' }}

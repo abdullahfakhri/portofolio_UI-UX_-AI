@@ -121,11 +121,11 @@ export default function ProjectsMenu({ label, className, activeClassName }) {
                     className="absolute inset-0"
                     style={{ background: 'linear-gradient(to top, rgba(13,12,34,0.95) 0%, rgba(13,12,34,0.85) 40%, rgba(13,12,34,0.15) 100%)' }}
                   />
-                  <span className="absolute left-4 top-4 rounded-md bg-white/90 px-2 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-ink">
+                  <span className="absolute left-4 top-4 rounded-md bg-white/90 px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-wider text-ink">
                     Latest
                   </span>
                   <div className="relative">
-                    <p className="font-display text-base font-semibold leading-snug text-white">
+                    <p className="font-sans text-base font-semibold leading-snug text-white">
                       {featured.title}
                     </p>
                     <p className="mt-2 text-sm text-white/80">{formatProjectDate(featured)}</p>
@@ -149,7 +149,7 @@ export default function ProjectsMenu({ label, className, activeClassName }) {
                           )}
                         </span>
                         <span className="min-w-0">
-                          <span className="block font-display text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
+                          <span className="block font-sans text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
                             {p.title}
                           </span>
                           <span className="mt-1 block text-sm text-gray-500">
@@ -166,7 +166,7 @@ export default function ProjectsMenu({ label, className, activeClassName }) {
                 <p className="text-sm text-gray-600">Design, build and marketing work, newest first.</p>
                 <RouterLink
                   to="/projects"
-                  className="group inline-flex items-center gap-1.5 font-display text-sm font-semibold text-ink transition-colors hover:text-accent"
+                  className="group inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-ink transition-colors hover:text-accent"
                 >
                   All projects
                   <FiArrowRight

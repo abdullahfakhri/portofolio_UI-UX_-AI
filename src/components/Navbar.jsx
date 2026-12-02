@@ -45,7 +45,7 @@ export default function Navbar() {
   };
 
   const linkBase =
-    'relative px-4 py-2 text-sm font-display font-semibold text-gray-700 hover:text-accent hover:[text-shadow:0_6px_14px_rgba(111,79,222,0.25)] transition-all cursor-pointer';
+    'relative px-4 py-2 text-sm font-sans font-semibold text-gray-700 hover:text-accent hover:[text-shadow:0_6px_14px_rgba(111,79,222,0.25)] transition-all cursor-pointer';
   const activeClasses = '!text-accent [text-shadow:0_6px_14px_rgba(111,79,222,0.25)]';
 
   const renderDesktopLink = (link) => {
@@ -155,7 +155,7 @@ export default function Navbar() {
                     if (link.type === 'route') goToRoute(link.to);
                     else goToSection(link.to);
                   }}
-                  className="py-3 text-left text-gray-700 hover:text-accent font-display font-medium transition-colors cursor-pointer border-b border-ink/10 last:border-0"
+                  className="py-3 text-left text-gray-700 hover:text-accent font-sans font-medium transition-colors cursor-pointer border-b border-ink/10 last:border-0"
                 >
                   {link.label}
                 </button>
