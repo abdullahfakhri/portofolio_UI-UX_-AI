@@ -5,6 +5,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { projects } from '../data/portfolioData';
 import { img } from '../lib/images';
 import Lottie from './Lottie';
+import ProjectShowcase from './ProjectShowcase';
 
 function ProjectCard({ project, index }) {
   const num = String(index + 1).padStart(2, '0');
@@ -45,8 +46,12 @@ function ProjectCard({ project, index }) {
         >
           {num}
         </span>
-        <span className="font-sans text-gray-700 text-sm sm:text-base">
-          {project.discipline}
+        {/* "As a" prefix: 1.25x the role size, baseline-aligned, one line */}
+        <span className="font-sans text-gray-700 text-sm sm:text-base flex items-baseline gap-1.5 whitespace-nowrap">
+          <span className="font-semibold leading-none text-accent" style={{ fontSize: '1.25em' }}>
+            As a
+          </span>
+          <span>{project.discipline}</span>
         </span>
       </div>
 
@@ -114,6 +119,8 @@ const orderedProjects = [
   ...projects.filter((p) => !p.comingSoon).sort((a, b) => b.id - a.id),
   ...projects.filter((p) => p.comingSoon),
 ];
+
+const featuredProjects = projects.filter((p) => p.showcase?.length);
 
 const categories = [
   ALL,
@@ -217,6 +224,19 @@ export default function Projects() {
               <span className="gradient-text">Projects</span>
             </h2>
           </motion.div>
+
+          {/* Featured showcase: projects with a `showcase` media list */}
+          {featuredProjects.map((p) => (
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="mt-8 sm:mt-12 mb-10 sm:mb-14"
+            >
+              <ProjectShowcase project={p} />
+            </motion.div>
+          ))}
 
           {/* Category filter */}
           <motion.div
