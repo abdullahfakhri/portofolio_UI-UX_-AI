@@ -23,9 +23,10 @@ export default {
         }
       },
       fontFamily: {
-        // Mona Sans: GitHub's typeface, used for every text style on github.com
-        sans: ['"Mona Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
-        display: ['"Mona Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
+        // Inter for every text style. "Inter Fallback" (see index.css) is Arial
+        // resized to Inter's metrics, so text doesn't jump when Inter loads.
+        sans: ['Inter', '"Inter Fallback"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
+        display: ['Inter', '"Inter Fallback"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',

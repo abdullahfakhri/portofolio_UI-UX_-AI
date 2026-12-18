@@ -8,8 +8,24 @@ import Lottie from '../components/Lottie';
 
 const INITIAL_COUNT = 4;
 
+// Page order: Velora first, then the rest in their data order.
+const FIRST_SLUG = 'velora';
+const orderedProjects = [
+  ...projects.filter((p) => p.slug === FIRST_SLUG),
+  ...projects.filter((p) => p.slug !== FIRST_SLUG),
+];
+
+// Category filter, same options and order as the homepage: built from each
+// project's `discipline`, so a new discipline in the data adds a button.
+const ALL = 'All';
+const categories = [
+  ALL,
+  ...new Set(projects.filter((p) => !p.comingSoon).map((p) => p.discipline)),
+];
+
 function ProjectRow({ project, index }) {
-  const num = String(project.id).padStart(2, '0');
+  // Number follows the position on this page (01, 02, …), like the homepage cards.
+  const num = String(index + 1).padStart(2, '0');
   const reversed = index % 2 === 1;
 
   // Special "Coming Soon" row — Lottie animation + a stay-tuned message.
@@ -137,8 +153,21 @@ function ProjectRow({ project, index }) {
 
 export default function ProjectsPage() {
   const [count, setCount] = useState(INITIAL_COUNT);
-  const visible = projects.slice(0, count);
-  const hasMore = count < projects.length;
+  const [activeCategory, setActiveCategory] = useState(ALL);
+
+  // The "Coming Soon" row only appears in the unfiltered view (as on the homepage).
+  const filtered =
+    activeCategory === ALL
+      ? orderedProjects
+      : orderedProjects.filter((p) => !p.comingSoon && p.discipline === activeCategory);
+  const visible = filtered.slice(0, count);
+  const hasMore = count < filtered.length;
+
+  const selectCategory = (cat) => {
+    if (cat === activeCategory) return;
+    setActiveCategory(cat);
+    setCount(INITIAL_COUNT);
+  };
 
   return (
     <main className="relative bg-white overflow-hidden">
@@ -168,12 +197,6 @@ export default function ProjectsPage() {
 
         {/* Header */}
         <header className="relative mt-10 mb-8">
-          <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, type: 'spring' }}
-            className="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-accent-dark shadow-lg shadow-accent/40 mb-6"
-          />
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -196,10 +219,39 @@ export default function ProjectsPage() {
           </motion.p>
         </header>
 
+        {/* Category filter (same buttons as the homepage) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          role="group"
+          aria-label="Filter projects by type"
+          className="flex flex-wrap items-center gap-2 sm:gap-3"
+        >
+          {categories.map((cat) => {
+            const active = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => selectCategory(cat)}
+                aria-pressed={active}
+                className={`rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-sans font-semibold border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                  active
+                    ? 'bg-accent border-accent text-white shadow-lg shadow-accent/30'
+                    : 'bg-white border-ink/15 text-ink hover:border-accent/50 hover:text-accent'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </motion.div>
+
         {/* Project list */}
         <div className="mt-6">
           {visible.map((p, i) => (
-            <ProjectRow key={p.id} project={p} index={i} />
+            <ProjectRow key={`${activeCategory}-${p.id}`} project={p} index={i} />
           ))}
         </div>
 
@@ -209,7 +261,7 @@ export default function ProjectsPage() {
             <motion.button
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
-              onClick={() => setCount(projects.length)}
+              onClick={() => setCount(filtered.length)}
               className="btn"
             >
               Load More

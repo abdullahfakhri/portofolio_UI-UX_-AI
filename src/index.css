@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Local Arial resized to match Inter's width and line metrics (values measured
+   from Inter v21 against Arial), shown until Inter finishes loading. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 107.48%;
+  ascent-override: 90.14%;
+  descent-override: 22.44%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   * {
     margin: 0;
@@ -28,7 +39,7 @@
     }
   }
 
-  /* Headings use the display style (Mona Sans semibold) */
+  /* Headings use the display style (Inter semibold) */
   h1, h2, h3 {
     @apply font-display text-ink font-semibold;
   }
