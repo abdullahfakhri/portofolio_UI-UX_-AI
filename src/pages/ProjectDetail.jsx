@@ -4,6 +4,7 @@ import { SiMeta, SiGooglesheets } from 'react-icons/si';
 import { Link as RouterLink, useParams, Navigate } from 'react-router-dom';
 import { projects } from '../data/portfolioData';
 import ProjectToc, { sectionId } from '../components/ProjectToc';
+import PrdViewer from '../components/PrdViewer';
 import { img } from '../lib/images';
 
 // Brand logos for the "Tools" row: an icon component or an image file.
@@ -197,6 +198,12 @@ export default function ProjectDetail() {
               ))}
             </div>
           </div>
+          {project.prd && (
+            <div className="col-span-2 lg:col-span-4">
+              <p className="font-sans text-xs uppercase tracking-wide text-gray-500 mb-2">PRD</p>
+              <PrdViewer doc={project.prd} />
+            </div>
+          )}
         </motion.div>
 
         {/* Narrative sections */}
