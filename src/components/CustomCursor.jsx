@@ -53,10 +53,14 @@ function Cursor() {
     };
 
     const onEnter = (e) => {
+      // Mouse moves inside an iframe (the PRD viewer) never reach this page,
+      // so hide the cursor there instead of leaving it stuck at the edge.
+      if (e.target.tagName === 'IFRAME') return setHidden(true);
       const tag = e.target.closest('a, button, [role="button"], input, textarea, select, label, [data-cursor="pointer"]');
       if (tag) setHovering(true);
     };
     const onLeave = (e) => {
+      if (e.target.tagName === 'IFRAME') return setHidden(false);
       const tag = e.target.closest('a, button, [role="button"], input, textarea, select, label, [data-cursor="pointer"]');
       if (tag) setHovering(false);
     };

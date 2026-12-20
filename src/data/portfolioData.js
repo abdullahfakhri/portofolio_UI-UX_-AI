@@ -336,6 +336,12 @@ export const projects = [
       "A concept iOS mobile banking app that shows where your money went right on Home, and keeps every sensitive action under your control.",
     image: "/assets/velora.png",
     color: "#3989F5",
+    // Product requirements doc, shown under Techstack on the detail page.
+    prd: {
+      src: "/assets/docs/velora-prd.pdf",
+      title: "PRD: Velora Mobile Banking",
+      pages: 6,
+    },
     // Homepage showcase: the media strip under the featured card. `src` is the
     // full-size file shown on the stage, `thumb` the small strip preview.
     showcase: [
